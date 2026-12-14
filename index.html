@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simple Inversion-Aware DNA Alignment Visualizer - a CSE educational project." />
+  <title>Simple Inversion-Aware DNA Alignment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">CSE Bioinformatics Project · SIAA-01</p>
+      <h1>Simple Inversion-Aware DNA Alignment Visualizer</h1>
+      <p class="subtitle">A small browser application that compares ordinary global alignment with one-inversion-aware preprocessing.</p>
+      <div class="hero-links">
+        <a class="button secondary" href="docs/Simple_Inversion_Aware_Alignment_Proposal.docx">Proposal</a>
+        <a class="button secondary" href="docs/Simple_Inversion_Aware_Alignment_Presentation.pptx">Presentation</a>
+        <a class="button secondary" href="README.md">README</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro-grid">
+      <div>
+        <h2>What does this project do?</h2>
+        <p>It first aligns two DNA strings with the Needleman–Wunsch global alignment algorithm. Then it tests whether reverse-complementing one block in the query improves the alignment score.</p>
+      </div>
+      <div class="scope-box">
+        <strong>Scope</strong>
+        <p>Educational proof-of-concept only. It detects at most one inversion and is not intended for whole-genome biological analysis.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Try the application</h2>
+      <p class="muted">Use only A, C, G and T. The default example contains one synthetic inversion.</p>
+      <div class="input-grid">
+        <label>
+          <span>Reference DNA</span>
+          <textarea id="reference" rows="4" spellcheck="false">ACGTTGCAAGTCCGTA</textarea>
+        </label>
+        <label>
+          <span>Query DNA</span>
+          <textarea id="query" rows="4" spellcheck="false">ACGTCTTGCATCCGTA</textarea>
+        </label>
+      </div>
+      <div class="controls">
+        <label class="inline-field">Minimum inversion block length
+          <input id="minBlock" type="number" min="2" max="100" value="4" />
+        </label>
+        <button id="analyzeBtn" class="button primary">Analyze Alignment</button>
+        <button id="resetBtn" class="button ghost">Reset Demo</button>
+      </div>
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section id="results" class="results-grid hidden" aria-live="polite">
+      <article class="card result-card">
+        <div class="result-heading">
+          <h2>Before</h2>
+          <span class="badge">Ordinary alignment</span>
+        </div>
+        <div class="metrics">
+          <div><span>Score</span><strong id="beforeScore">—</strong></div>
+          <div><span>Identity</span><strong id="beforeIdentity">—</strong></div>
+        </div>
+        <pre id="beforeAlignment" class="alignment"></pre>
+      </article>
+
+      <article class="card result-card highlight">
+        <div class="result-heading">
+          <h2>After</h2>
+          <span class="badge success">Inversion-aware</span>
+        </div>
+        <div class="metrics">
+          <div><span>Score</span><strong id="afterScore">—</strong></div>
+          <div><span>Identity</span><strong id="afterIdentity">—</strong></div>
+        </div>
+        <div class="details">
+          <p><strong>Detected block:</strong> <span id="detectedBlock">—</span></p>
+          <p><strong>Corrected query:</strong> <code id="correctedQuery">—</code></p>
+          <p><strong>Score improvement:</strong> <span id="scoreDelta">—</span></p>
+        </div>
+        <pre id="afterAlignment" class="alignment"></pre>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Methodology framework</h2>
+      <ol class="steps">
+        <li>Read the reference and query DNA strings.</li>
+        <li>Compute a baseline global alignment with Needleman–Wunsch.</li>
+        <li>Generate candidate query blocks.</li>
+        <li>Reverse-complement one candidate block at a time.</li>
+        <li>Realign each candidate to the reference.</li>
+        <li>Keep the candidate only if its alignment score improves.</li>
+        <li>Show the before/after alignment, score and identity.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Project objective and outcome</h2>
+      <div class="two-col">
+        <div>
+          <h3>Single objective</h3>
+          <p>Develop and evaluate a simple application that detects one candidate inversion before global alignment and reports the change in alignment score and identity.</p>
+        </div>
+        <div>
+          <h3>Single outcome</h3>
+          <p>A GitHub-ready browser application that displays the baseline alignment, detected inversion, corrected sequence and before/after result.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Simple Inversion-Aware DNA Alignment Visualizer · Educational CSE project</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

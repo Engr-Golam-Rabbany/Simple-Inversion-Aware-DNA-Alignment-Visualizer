@@ -1,0 +1,91 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #667085;
+  --line: #dfe4ec;
+  --primary: #2f5bea;
+  --primary-dark: #2347bd;
+  --success: #147d64;
+  --success-soft: #e9f7f2;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --shadow: 0 10px 28px rgba(27, 38, 64, 0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+.hero {
+  background: linear-gradient(135deg, #172554, #2f5bea);
+  color: white;
+  padding: 64px 0 54px;
+}
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; opacity: .86; }
+h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.05; margin: 10px 0 16px; max-width: 900px; }
+.subtitle { max-width: 780px; font-size: 1.1rem; opacity: .92; }
+.hero-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+main { padding: 34px 0 54px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.intro-grid, .two-col, .input-grid, .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.scope-box { background: #eef3ff; border-radius: 14px; padding: 18px; }
+h2 { margin-top: 0; font-size: 1.5rem; }
+h3 { margin-bottom: 6px; }
+.muted { color: var(--muted); }
+label span { display: block; font-weight: 700; margin-bottom: 8px; }
+textarea, input[type="number"] {
+  width: 100%; border: 1px solid #cfd6e4; border-radius: 12px; padding: 12px 14px;
+  font: inherit; color: var(--text); background: white;
+}
+textarea { font-family: "Cascadia Code", Consolas, monospace; resize: vertical; }
+textarea:focus, input:focus { outline: 3px solid rgba(47, 91, 234, .15); border-color: var(--primary); }
+.controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.inline-field { min-width: 240px; font-weight: 600; }
+.inline-field input { margin-top: 8px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 11px;
+  padding: 11px 17px; font-weight: 750; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  font-size: .96rem;
+}
+.primary { background: var(--primary); color: white; }
+.primary:hover { background: var(--primary-dark); }
+.secondary { color: white; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.08); }
+.ghost { background: white; border-color: var(--line); color: var(--text); }
+.results-grid { margin-bottom: 24px; }
+.result-card { margin-bottom: 0; }
+.result-card.highlight { border-color: #a8decf; }
+.result-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.badge { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #eef1f6; color: #4d5767; font-size: .78rem; font-weight: 700; }
+.badge.success { background: var(--success-soft); color: var(--success); }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.metrics > div { border: 1px solid var(--line); border-radius: 13px; padding: 14px; }
+.metrics span { display: block; color: var(--muted); font-size: .85rem; }
+.metrics strong { font-size: 1.7rem; }
+.alignment {
+  background: #101828; color: #d5f5ea; padding: 16px; border-radius: 12px; overflow-x: auto;
+  font-family: "Cascadia Code", Consolas, monospace; font-size: .9rem; line-height: 1.65;
+}
+.details code { word-break: break-all; }
+.steps { padding-left: 22px; }
+.steps li { margin-bottom: 8px; }
+.error { margin-top: 14px; background: var(--danger-soft); color: var(--danger); border-radius: 10px; padding: 11px 13px; font-weight: 600; }
+.hidden { display: none !important; }
+footer { color: var(--muted); padding: 0 0 40px; text-align: center; }
+@media (max-width: 760px) {
+  .intro-grid, .two-col, .input-grid, .results-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 44px; }
+  .card { padding: 20px; }
+}
