@@ -10,7 +10,7 @@
 <body>
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">CSE Bioinformatics Project · SIAA-01</p>
+      <p class="eyebrow">CSE Bioinformatics Project</p>
       <h1>Simple Inversion-Aware DNA Alignment Visualizer</h1>
       <p class="subtitle">A small browser application that compares ordinary global alignment with one-inversion-aware preprocessing.</p>
       <div class="hero-links">
@@ -39,7 +39,7 @@
       <div class="input-grid">
         <label>
           <span>Reference DNA</span>
-          <textarea id="reference" rows="4" spellcheck="false">ACGTTGCAAGTCCGTA</textarea>
+          <textarea id="reference" rows="2" spellcheck="false">ACGTTGCAAGTCCGTA</textarea>
         </label>
         <label>
           <span>Query DNA</span>
@@ -48,7 +48,7 @@
       </div>
       <div class="controls">
         <label class="inline-field">Minimum inversion block length
-          <input id="minBlock" type="number" min="2" max="100" value="4" />
+          <input id="minBlock" type="number" min="2" max="100" value="2" />
         </label>
         <button id="analyzeBtn" class="button primary">Analyze Alignment</button>
         <button id="resetBtn" class="button ghost">Reset Demo</button>
