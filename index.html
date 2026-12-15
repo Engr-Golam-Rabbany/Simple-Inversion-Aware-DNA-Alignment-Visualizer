@@ -90,13 +90,13 @@
     <section class="card">
       <h2>Methodology framework</h2>
       <ol class="steps">
-        <li>Read the reference and query DNA strings.</li>
-        <li>Compute a baseline global alignment with Needleman–Wunsch.</li>
-        <li>Generate candidate query blocks.</li>
-        <li>Reverse-complement one candidate block at a time.</li>
-        <li>Realign each candidate to the reference.</li>
-        <li>Keep the candidate only if its alignment score improves.</li>
-        <li>Show the before/after alignment, score and identity.</li>
+        <li>Step 1 — Input: two short reference and query DNA strings.</li>
+        <li>Step 2 — Baseline: run Needleman-Wunsch global alignment.</li>
+        <li>Step 3 — Candidate search: enumerate query substrings above a minimum length.</li>
+        <li>Step 4 — Transformation: reverse-complement one candidate block.</li>
+        <li>Step 5 — Re-alignment: run Needleman-Wunsch again.</li>
+        <li>Step 6 — Selection: keep the block that gives the highest score improvement.</li>
+        <li>Step 7 — Output: show baseline vs. corrected alignment, score, identity and block coordinates.</li>
       </ol>
     </section>
 
