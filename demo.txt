@@ -1,0 +1,6 @@
+Reference: ACGTTGCAAGTCCGTA
+Query: ACGTCTTGCATCCGTA
+Before score/identity: 20 77.8
+Detected block: (4, 10)
+After score/identity: 32 100.0
+Corrected query: ACGTTGCAAGTCCGTA
