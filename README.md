@@ -34,10 +34,10 @@ https://github.com/Engr-Golam-Rabbany/Simple-Inversion-Aware-DNA-Alignment-Visua
 
 The inversion search is exhaustive, detects at most one inversion, and is not intended for real whole-genome analysis or clinical interpretation.
 
-## Developed BY 
+## Developed By 
 
-Name: Engr. Golam Rabbany
+Name: Engr. Golam Rabbany;
 Student ID: 1025054802
 
-Name: Sanaullah
+Name: Sanaullah;
 Student ID: 1025054801
