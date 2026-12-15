@@ -13,21 +13,18 @@ It demonstrates how detecting one inverted DNA block before global alignment can
 
 ## Project structure
 
-```text
+```
 https://github.com/Engr-Golam-Rabbany/Simple-Inversion-Aware-DNA-Alignment-Visualizer
+
 |-- index.html
 |-- style.css
 |-- app.js
 |-- README.md
 |-- requirements.txt
 |-- streamlit_app.py
-|-- src/
-|   `-- app.py
-|-- results/
-|   `-- demo.txt
-`-- docs/
-    |-- Simple_Inversion_Aware_Alignment_Proposal.docx
-    `-- Simple_Inversion_Aware_Alignment_Presentation.pptx
+|-- app.py
+|-- demo.txt
+|-- Simple_Inversion_Aware_Alignment_Proposal.docx
 ```
 
 ## Scope and limitation
