@@ -33,3 +33,11 @@ https://github.com/Engr-Golam-Rabbany/Simple-Inversion-Aware-DNA-Alignment-Visua
 ## Scope and limitation
 
 The inversion search is exhaustive, detects at most one inversion, and is not intended for real whole-genome analysis or clinical interpretation.
+
+## Developed BY 
+
+Name: Engr. Golam Rabbany
+Student ID: 1025054802
+
+Name: Sanaullah
+Student ID: 1025054801
